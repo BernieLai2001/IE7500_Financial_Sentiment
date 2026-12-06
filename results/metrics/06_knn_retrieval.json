@@ -1,0 +1,33 @@
+{
+  "key": "06_knn_retrieval",
+  "model": "Retrieval only: 5-NN vote (no LLM)",
+  "family": "Retrieval",
+  "lab": "Lab 6",
+  "notes": "TF-IDF cosine, majority vote of 5 nearest training tweets",
+  "accuracy": 0.7291775798847564,
+  "macro_f1": 0.6138146567541287,
+  "weighted_f1": 0.7230927232953887,
+  "macro_precision": 0.626207890057208,
+  "macro_recall": 0.6041029668589055,
+  "f1_bearish": 0.4338235294117647,
+  "f1_bullish": 0.5687074829931973,
+  "f1_neutral": 0.8389129578574241,
+  "confusion_matrix": [
+    [
+      118,
+      53,
+      114
+    ],
+    [
+      55,
+      209,
+      127
+    ],
+    [
+      86,
+      82,
+      1065
+    ]
+  ],
+  "n_eval": 1909
+}

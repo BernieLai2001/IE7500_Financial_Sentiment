@@ -1,0 +1,33 @@
+{
+  "key": "05_transformer_C",
+  "model": "Transformer + pos. emb., Pre-LN",
+  "family": "Attention / from scratch",
+  "lab": "Lab 5",
+  "notes": "variant B with Pre-LN blocks",
+  "accuracy": 0.7527501309586171,
+  "macro_f1": 0.6751969852348293,
+  "weighted_f1": 0.7615561731274286,
+  "macro_precision": 0.6655006910787423,
+  "macro_recall": 0.6988484261807488,
+  "f1_bearish": 0.5545977011494253,
+  "f1_bullish": 0.6151832460732984,
+  "f1_neutral": 0.8558100084817643,
+  "confusion_matrix": [
+    [
+      193,
+      33,
+      59
+    ],
+    [
+      99,
+      235,
+      57
+    ],
+    [
+      119,
+      105,
+      1009
+    ]
+  ],
+  "n_eval": 1909
+}

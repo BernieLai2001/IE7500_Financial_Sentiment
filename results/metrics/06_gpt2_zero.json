@@ -1,0 +1,34 @@
+{
+  "key": "06_gpt2_zero",
+  "model": "distilgpt2 zero-shot",
+  "family": "Pretrained / prompted",
+  "lab": "Lab 6",
+  "notes": "first 200 test tweets, greedy",
+  "accuracy": 0.01,
+  "macro_f1": 0.022988505747126436,
+  "weighted_f1": 0.019310344827586205,
+  "macro_precision": 0.3333333333333333,
+  "macro_recall": 0.011904761904761904,
+  "f1_bearish": 0.0,
+  "f1_bullish": 0.06896551724137931,
+  "f1_neutral": 0.0,
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      2,
+      0,
+      0
+    ]
+  ],
+  "n_eval": 200,
+  "parse_rate": 0.025
+}

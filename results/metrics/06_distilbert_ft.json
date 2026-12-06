@@ -1,0 +1,33 @@
+{
+  "key": "06_distilbert_ft",
+  "model": "DistilBERT fine-tuned",
+  "family": "Pretrained / fine-tuned",
+  "lab": "Lab 6",
+  "notes": "distilbert-base-uncased, lr 2e-5, 3 epochs, bs 16, max_len 128",
+  "accuracy": 0.8596123624934521,
+  "macro_f1": 0.8120425919639499,
+  "weighted_f1": 0.8594793075138575,
+  "macro_precision": 0.8129797441364607,
+  "macro_recall": 0.8113631610570516,
+  "f1_bearish": 0.7321428571428571,
+  "f1_bullish": 0.7944514501891551,
+  "f1_neutral": 0.9095334685598377,
+  "confusion_matrix": [
+    [
+      205,
+      24,
+      56
+    ],
+    [
+      21,
+      315,
+      55
+    ],
+    [
+      49,
+      63,
+      1121
+    ]
+  ],
+  "n_eval": 1909
+}

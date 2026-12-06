@@ -1,0 +1,33 @@
+{
+  "key": "05_transformer_A",
+  "model": "Transformer from scratch (lab spec)",
+  "family": "Attention / from scratch",
+  "lab": "Lab 5",
+  "notes": "2 blocks, d=16, 2 heads, ff=16, Post-LN, no positional embedding",
+  "accuracy": 0.7899423782084861,
+  "macro_f1": 0.7065427812785252,
+  "weighted_f1": 0.7877101848760522,
+  "macro_precision": 0.7182609545594177,
+  "macro_recall": 0.7036184558508299,
+  "f1_bearish": 0.5623762376237624,
+  "f1_bullish": 0.6848341232227488,
+  "f1_neutral": 0.8724179829890644,
+  "confusion_matrix": [
+    [
+      142,
+      53,
+      90
+    ],
+    [
+      33,
+      289,
+      69
+    ],
+    [
+      45,
+      111,
+      1077
+    ]
+  ],
+  "n_eval": 1909
+}

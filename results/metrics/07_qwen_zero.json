@@ -1,0 +1,36 @@
+{
+  "key": "07_qwen_zero",
+  "model": "Qwen2.5-1.5B-Instruct zero-shot",
+  "family": "Pretrained / prompted",
+  "lab": "Extension",
+  "notes": "greedy answer, parsed; first 500 test tweets",
+  "accuracy": 0.784,
+  "macro_f1": 0.7555357762053894,
+  "weighted_f1": 0.7901071296082981,
+  "macro_precision": 0.7470259816050043,
+  "macro_recall": 0.7918867624749977,
+  "f1_bearish": 0.6733668341708543,
+  "f1_bullish": 0.7636363636363637,
+  "f1_neutral": 0.8296041308089501,
+  "confusion_matrix": [
+    [
+      67,
+      1,
+      9
+    ],
+    [
+      8,
+      84,
+      25
+    ],
+    [
+      47,
+      18,
+      241
+    ]
+  ],
+  "n_eval": 500,
+  "seconds": 72.4,
+  "parse_rate": 1.0,
+  "agree_with_prob_argmax": 0.98
+}

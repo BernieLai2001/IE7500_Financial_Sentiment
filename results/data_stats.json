@@ -1,0 +1,17 @@
+{
+  "n_docs": 9543,
+  "class_counts": {
+    "bearish": 1442,
+    "bullish": 1923,
+    "neutral": 6178
+  },
+  "words_per_doc_percentiles": {
+    "50": 11.0,
+    "90": 19.0,
+    "95": 21.0,
+    "99": 23.0
+  },
+  "words_per_doc_mean": 12.17835062349366,
+  "share_with_url": 0.4684061615844074,
+  "share_with_cashtag": 0.1503720004191554
+}

@@ -1,0 +1,34 @@
+{
+  "key": "03_glove_clean",
+  "model": "GloVe avg + LogReg (clean tokens)",
+  "family": "Dense static",
+  "lab": "Lab 3",
+  "notes": "glove.6B.100d mean-pooled, tokenizer=tok_clean",
+  "accuracy": 0.7365112624410686,
+  "macro_f1": 0.5855775787699659,
+  "weighted_f1": 0.7122128195777273,
+  "macro_precision": 0.6476393017135007,
+  "macro_recall": 0.5601652933523597,
+  "f1_bearish": 0.38636363636363635,
+  "f1_bullish": 0.5227606461086637,
+  "f1_neutral": 0.8476084538375973,
+  "confusion_matrix": [
+    [
+      85,
+      57,
+      143
+    ],
+    [
+      35,
+      178,
+      178
+    ],
+    [
+      35,
+      55,
+      1143
+    ]
+  ],
+  "n_eval": 1909,
+  "glove_coverage": 0.9491543787039947
+}

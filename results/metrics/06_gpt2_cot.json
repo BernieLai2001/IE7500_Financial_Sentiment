@@ -1,0 +1,34 @@
+{
+  "key": "06_gpt2_cot",
+  "model": "distilgpt2 chain-of-thought",
+  "family": "Pretrained / prompted",
+  "lab": "Lab 6",
+  "notes": "first 200 test tweets, greedy",
+  "accuracy": 0.02,
+  "macro_f1": 0.034482758620689655,
+  "weighted_f1": 0.03879310344827586,
+  "macro_precision": 0.5555555555555555,
+  "macro_recall": 0.017804466919511167,
+  "f1_bearish": 0.0,
+  "f1_bullish": 0.06896551724137931,
+  "f1_neutral": 0.034482758620689655,
+  "confusion_matrix": [
+    [
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      2,
+      0
+    ],
+    [
+      0,
+      0,
+      2
+    ]
+  ],
+  "n_eval": 200,
+  "parse_rate": 0.025
+}

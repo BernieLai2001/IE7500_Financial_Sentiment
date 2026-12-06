@@ -1,0 +1,14 @@
+{
+  "A": {
+    "predictions_changed": 0.0,
+    "macro_f1_shuffled": 0.7065427812785252
+  },
+  "B": {
+    "predictions_changed": 0.06705081194342588,
+    "macro_f1_shuffled": 0.6594667730832856
+  },
+  "C": {
+    "predictions_changed": 0.08643268727082241,
+    "macro_f1_shuffled": 0.6732013533209108
+  }
+}

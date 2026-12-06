@@ -1,0 +1,34 @@
+{
+  "key": "04_lstm_keras",
+  "model": "LSTM (Keras)",
+  "family": "Sequence / from scratch",
+  "lab": "Lab 4",
+  "notes": "Emb32(mask) - LSTM32 (dropout .2/.2) - Dense3, early stop on val",
+  "accuracy": 0.7962283918281823,
+  "macro_f1": 0.7146375204547516,
+  "weighted_f1": 0.7925900080286088,
+  "macro_precision": 0.7279340539634657,
+  "macro_recall": 0.7052720007310077,
+  "f1_bearish": 0.5703275529865125,
+  "f1_bullish": 0.7003792667509482,
+  "f1_neutral": 0.8732057416267942,
+  "confusion_matrix": [
+    [
+      148,
+      39,
+      98
+    ],
+    [
+      32,
+      277,
+      82
+    ],
+    [
+      54,
+      84,
+      1095
+    ]
+  ],
+  "n_eval": 1909,
+  "epochs_trained": 6
+}

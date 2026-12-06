@@ -1,0 +1,34 @@
+{
+  "key": "02_ffn_adam",
+  "model": "Feedforward NN (Adam)",
+  "family": "Sparse / neural",
+  "lab": "Lab 2",
+  "notes": "Dense128-ReLU, L2 1e-3, dropout .5, class weights, Adam 1e-3, early stop",
+  "accuracy": 0.7632268203247774,
+  "macro_f1": 0.687321768157582,
+  "weighted_f1": 0.7664735812202706,
+  "macro_precision": 0.680284448209005,
+  "macro_recall": 0.6967546317812046,
+  "f1_bearish": 0.5674255691768827,
+  "f1_bullish": 0.6428571428571429,
+  "f1_neutral": 0.8516825924387204,
+  "confusion_matrix": [
+    [
+      162,
+      59,
+      64
+    ],
+    [
+      36,
+      270,
+      85
+    ],
+    [
+      88,
+      120,
+      1025
+    ]
+  ],
+  "n_eval": 1909,
+  "epochs_trained": 8
+}

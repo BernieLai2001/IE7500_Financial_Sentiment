@@ -1,0 +1,33 @@
+{
+  "key": "01_tfidf_logreg",
+  "model": "TF-IDF + LogReg",
+  "family": "Sparse / linear",
+  "lab": "Lab 1",
+  "notes": "TfidfVectorizer(stop_words='english'), LogisticRegression C=1",
+  "accuracy": 0.7763226820324778,
+  "macro_f1": 0.6435580708380845,
+  "weighted_f1": 0.7499729141728827,
+  "macro_precision": 0.775064858956149,
+  "macro_recall": 0.5987535094324133,
+  "f1_bearish": 0.4729064039408867,
+  "f1_bullish": 0.5944272445820433,
+  "f1_neutral": 0.8633405639913232,
+  "confusion_matrix": [
+    [
+      96,
+      32,
+      157
+    ],
+    [
+      17,
+      192,
+      182
+    ],
+    [
+      8,
+      31,
+      1194
+    ]
+  ],
+  "n_eval": 1909
+}

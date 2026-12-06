@@ -1,0 +1,36 @@
+{
+  "key": "07_qwen_rag",
+  "model": "Qwen2.5-1.5B-Instruct + RAG (k=6)",
+  "family": "Pretrained / prompted",
+  "lab": "Extension",
+  "notes": "greedy answer, parsed; first 500 test tweets",
+  "accuracy": 0.498,
+  "macro_f1": 0.5111588821575141,
+  "weighted_f1": 0.5177190801902156,
+  "macro_precision": 0.6095878136200716,
+  "macro_recall": 0.6297972180325121,
+  "f1_bearish": 0.43137254901960786,
+  "f1_bullish": 0.5904761904761905,
+  "f1_neutral": 0.5116279069767442,
+  "confusion_matrix": [
+    [
+      77,
+      0,
+      0
+    ],
+    [
+      41,
+      62,
+      14
+    ],
+    [
+      162,
+      31,
+      110
+    ]
+  ],
+  "n_eval": 500,
+  "seconds": 219.0,
+  "parse_rate": 0.994,
+  "agree_with_prob_argmax": 0.978
+}

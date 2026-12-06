@@ -1,0 +1,16 @@
+subset,model,accuracy,macro_f1,f1_bearish,f1_bullish,f1_neutral
+first 200,TF-IDF + LogReg,0.76,0.674,0.533,0.652,0.837
+first 200,LSTM (Keras),0.785,0.718,0.542,0.743,0.868
+first 200,Retrieval only: 5-NN vote (no LLM),0.735,0.659,0.508,0.64,0.83
+first 200,DistilBERT fine-tuned,0.85,0.824,0.75,0.839,0.884
+first 200,distilgpt2 zero-shot,0.01,0.023,0.0,0.069,0.0
+first 200,distilgpt2 few-shot (3 ex.),0.285,0.152,0.0,0.439,0.018
+first 200,distilgpt2 chain-of-thought,0.02,0.034,0.0,0.069,0.034
+first 200,distilgpt2 + RAG (k=3),0.03,0.079,0.108,0.129,0.0
+first 500,TF-IDF + LogReg,0.774,0.671,0.549,0.608,0.857
+first 500,LSTM (Keras),0.784,0.708,0.559,0.695,0.871
+first 500,Retrieval only: 5-NN vote (no LLM),0.734,0.643,0.456,0.637,0.835
+first 500,DistilBERT fine-tuned,0.862,0.829,0.758,0.825,0.903
+first 500,Qwen2.5-1.5B-Instruct zero-shot,0.784,0.756,0.673,0.764,0.83
+first 500,Qwen2.5-1.5B-Instruct few-shot (6 ex.),0.726,0.705,0.622,0.723,0.77
+first 500,Qwen2.5-1.5B-Instruct + RAG (k=6),0.498,0.511,0.431,0.59,0.512

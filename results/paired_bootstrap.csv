@@ -1,0 +1,7 @@
+A,B,mean_gain,ci_low,ci_high,p_gain<=0
+06_distilbert_ft,01_tfidf_logreg,0.169,0.14,0.199,0.0
+06_distilbert_ft,04_lstm_keras,0.097,0.074,0.121,0.0
+06_distilbert_ft,05_transformer_A,0.106,0.081,0.13,0.0
+04_lstm_keras,01_tfidf_logreg,0.072,0.045,0.099,0.0
+05_transformer_A,04_lstm_keras,-0.008,-0.031,0.014,0.788
+02_ffn_sgd,01_tfidf_logreg,0.071,0.046,0.095,0.0

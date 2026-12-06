@@ -1,0 +1,4 @@
+,corr_with_true_index,mean_abs_error
+Qwen2.5-1.5B-Instruct zero-shot,0.666,0.098
+Qwen2.5-1.5B-Instruct few-shot (6 ex.),0.609,0.147
+Qwen2.5-1.5B-Instruct + RAG (k=6),0.504,0.429

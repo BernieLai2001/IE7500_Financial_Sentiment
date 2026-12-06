@@ -1,0 +1,34 @@
+{
+  "key": "06_gpt2_few",
+  "model": "distilgpt2 few-shot (3 ex.)",
+  "family": "Pretrained / prompted",
+  "lab": "Lab 6",
+  "notes": "first 200 test tweets, greedy",
+  "accuracy": 0.285,
+  "macro_f1": 0.1522531819745442,
+  "weighted_f1": 0.1328926728586171,
+  "macro_precision": 0.42713567839195976,
+  "macro_recall": 0.336283185840708,
+  "f1_bearish": 0.0,
+  "f1_bullish": 0.4392156862745098,
+  "f1_neutral": 0.017543859649122806,
+  "confusion_matrix": [
+    [
+      0,
+      31,
+      0
+    ],
+    [
+      0,
+      56,
+      0
+    ],
+    [
+      0,
+      112,
+      1
+    ]
+  ],
+  "n_eval": 200,
+  "parse_rate": 1.0
+}
