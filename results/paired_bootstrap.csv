@@ -9,3 +9,15 @@ A,B,mean_gain,ci_low,ci_high,p_gain<=0
 02_ffn_sgd,01_tfidf_logreg_balanced,0.015,0.001,0.029,0.017
 04_lstm_keras,01_tfidf_logreg_balanced,0.016,-0.008,0.038,0.098
 06_distilbert_ft_weighted,06_distilbert_ft,-0.002,-0.015,0.01,0.6
+04_lstm_keras_weighted,01_tfidf_logreg_balanced,0.026,0.004,0.048,0.009
+05_transformer_A_weighted,01_tfidf_logreg_balanced,-0.007,-0.028,0.014,0.736
+06_distilbert_ft_weighted,04_lstm_keras_weighted,0.086,0.061,0.109,0.0
+02_ffn_adam,02_ffn_adam_unweighted,0.085,0.058,0.112,0.0
+02_ffn_sgd,02_ffn_sgd_unweighted,0.055,0.035,0.076,0.0
+03_glove_simple_balanced,03_glove_simple,0.014,-0.011,0.038,0.148
+03_glove_clean_balanced,03_glove_clean,0.033,0.008,0.059,0.008
+04_lstm_keras_weighted,04_lstm_keras,0.01,-0.007,0.027,0.132
+04_lstm_torch_weighted,04_lstm_torch,0.066,0.04,0.091,0.0
+05_transformer_A_weighted,05_transformer_A,-0.015,-0.036,0.007,0.904
+05_transformer_B_weighted,05_transformer_B,0.02,-0.004,0.045,0.05
+05_transformer_C_weighted,05_transformer_C,0.037,0.015,0.06,0.001

@@ -1,0 +1,34 @@
+{
+  "key": "05_transformer_C_weighted",
+  "model": "Transformer C (class-weighted)",
+  "family": "Attention / from scratch",
+  "lab": "Lab 5",
+  "notes": "as 05_transformer_C, class-weighted loss",
+  "accuracy": 0.7946568884232582,
+  "macro_f1": 0.7128566466437775,
+  "weighted_f1": 0.7908024273320612,
+  "macro_precision": 0.7382626710383456,
+  "macro_recall": 0.7005988856352346,
+  "f1_bearish": 0.5954825462012321,
+  "f1_bullish": 0.6682867557715675,
+  "f1_neutral": 0.8748006379585327,
+  "confusion_matrix": [
+    [
+      145,
+      54,
+      86
+    ],
+    [
+      24,
+      275,
+      92
+    ],
+    [
+      33,
+      103,
+      1097
+    ]
+  ],
+  "n_eval": 1909,
+  "class_weighted": true
+}

@@ -5,7 +5,7 @@ set, sorted by macro-F1. The 95% intervals come from 1,000 bootstrap resamples o
 
 __TABLE2__
 
-![Figure 1. Accuracy and macro-F1 of every technique evaluated on the full test set (the prompting runs, scored on subsets, are in Figure 3), with 95% bootstrap intervals for macro-F1. The dashed line is the TF-IDF baseline's macro-F1.](../../results/figures/fig1_model_comparison.png){width=58%}
+![Figure 1. Accuracy and macro-F1 of every technique evaluated on the full test set (the prompting runs, scored on subsets, are in Figure 3), with 95% bootstrap intervals for macro-F1; each model in the setting its lab used (class-weighting variants: Table 4). The dashed line is the TF-IDF baseline's macro-F1.](../../results/figures/fig1_model_comparison.png){width=58%}
 
 Three results stand out. **(1) Fine-tuned DistilBERT is the clear winner** — macro-F1 0.812 and
 accuracy 0.860, ten points of macro-F1 above the best model trained from scratch. A paired bootstrap
@@ -16,7 +16,7 @@ having completely different inductive biases (bag of words, sequential recurrenc
 pairwise differences are well inside the bootstrap noise and the seed-to-seed spread (Transformer A:
 0.699 ± 0.018 over three seeds; LSTM 0.712 ± 0.002). Together they beat the TF-IDF baseline by about seven points of macro-F1 (LSTM vs baseline:
 __GAIN_LSTM_BASE__, CI __CI_LSTM_BASE__) — **but most of that gap is class weighting**: the same
-baseline with balanced class weights scores 0.699, within 1.5 points of all three (§5.3). **(3) Averaged
+baseline with balanced class weights scores 0.699, and with every model class-weighted the from-scratch band stays at 0.68–0.72 (§5.3). **(3) Averaged
 GloVe embeddings are the only representation worse than the baseline** (0.577), and cleaning the
 tokenization raised GloVe coverage from 78% to 95% of tokens but gained only one point.
 
@@ -78,23 +78,31 @@ beat attention on a dataset this small. The answer is "no measurable difference"
 Transformer, 94% of whose weights sit in the embedding table, is limited by the same thing as the
 LSTM — how much it can learn about each word from a few occurrences.
 
-### 5.3 Class imbalance: how much of the "neural" gain was class weighting?
+### 5.3 Class imbalance: what do class weights buy?
 
-With 65% neutral tweets, an unweighted loss rewards a model for defaulting to "neutral", and the
-unweighted baseline does exactly that (55% of bearish tweets go to neutral). Re-weighting the loss
-alone lifts the baseline's macro-F1 from 0.644 to **0.699** (+0.056, 95% CI [+0.030, +0.080]) at
-almost no cost in accuracy (0.776 → 0.772): bearish recall rises from 34% to 62%. That changes the
-interpretation of the from-scratch neural models. Against the *weighted* baseline, the weighted
-feedforward network gains only +0.015 (CI [+0.001, +0.029]), and the (unweighted) LSTM +0.016
-(CI [−0.008, +0.038]). For the feedforward network, about four fifths of its lead over the original
-baseline came from how the loss treats minority classes, not from non-linearity; the LSTM and
-Transformer reach the same level without weights, but not beyond it — further support for §5.2. DistilBERT behaves differently: the class-weighted fine-tune
-scores 0.810 vs 0.812 (difference −0.002, CI [−0.015, +0.010]). Weighting still shifts its errors —
-bearish recall rises from 72% to 81% while 50 more neutral tweets are called bearish or bullish —
-but it no longer improves the balance between them, because pretrained representations already
-separate the minority classes well. For the sentiment pipeline this makes the weight (or, equivalently,
-a decision threshold) a **policy choice**: a risk monitor that must not miss bearish posts would prefer
-the weighted model; an index that should not over-react prefers the unweighted one.
+With 65% neutral tweets, an unweighted loss rewards a model for defaulting to "neutral". To measure
+this directly I trained every model both with and without balanced class weights (Table 4).
+
+__TABLE4__
+
+The effect depends on whether the unweighted model collapses toward the majority class. The
+**bag-of-words models and the PyTorch LSTM do**: unweighted, they recover only 25–35% of bearish tweets,
+and re-weighting lifts their macro-F1 by +0.03 to +0.09 (significant for all but plain-token GloVe).
+The **Keras sequence models and DistilBERT do not**: they already recover 50–72% of bearish tweets, and
+weighting moves their macro-F1 by less than the seed-to-seed spread (averaged over three seeds: LSTM
+0.712 → 0.715; Transformers A/B/C 0.699/0.667/0.676 → 0.692/0.687/0.660; DistilBERT 0.812 → 0.810).
+For them weighting only moves errors between classes (DistilBERT: bearish recall 72% → 81%, but 50
+more neutral tweets flagged).
+
+Two conclusions follow. First, the lab-setting comparison **overstated the neural gain**: most of the
+feedforward network's lead over the baseline was its class weights (unweighted, the SGD network scores
+0.659 vs the baseline's 0.644). With every model weighted, the from-scratch models still sit in one band
+(0.68–0.72), only a little above the weighted baseline (LSTM +0.026, CI [+0.004, +0.048]; Transformer A
+−0.007), so §5.2's argument that the data sets the ceiling holds. Second, the
+pretraining gap is robust: weighted DistilBERT leads the weighted LSTM by +0.086 (CI [+0.061, +0.109]).
+For the sentiment pipeline the weight (equivalently, a decision threshold) is a **policy choice**: a risk
+monitor that must not miss bearish posts would prefer the weighted model; an index that should not
+over-react the unweighted one.
 
 ### 5.4 Does word order matter for this task?
 
@@ -106,8 +114,8 @@ order-sensitive (7–9% of predictions change under shuffling) but not better (0
 over seeds), and its macro-F1 on shuffled tweets is within 0.002 of the unshuffled score. On this
 dataset, sentiment is carried mostly by **which** words appear (*downgraded*, *misses*, *beats*,
 *raises*) rather than how they are arranged — consistent with the headline-style, news-wire nature of
-the corpus. What remains of the LSTM's advantage over a class-weighted TF-IDF model (+0.016, not significant)
-is too small to credit to sequence modelling. Post-LN vs Pre-LN made no reliable difference (0.667 vs 0.677); Pre-LN's benefit is stability in deep stacks, which two blocks do not need.
+the corpus. Even with both class-weighted, the LSTM leads the TF-IDF model by only +0.026 (CI [+0.004, +0.048]),
+too little to credit much to sequence modelling. Post-LN vs Pre-LN made no reliable difference (0.667 vs 0.677); Pre-LN's benefit is stability in deep stacks, which two blocks do not need.
 
 ### 5.5 Prompting and RAG: the generator, not the retriever, was the bottleneck
 
@@ -134,14 +142,13 @@ event, and answering questions over the retrieved posts.
 
 Partly. From the start (Module Lab 1) I expected class imbalance to be the main difficulty and planned
 to use macro-F1 and class weights. The first part held — every meaningful difference between models is
-on the minority classes — but I applied class weights only to the feedforward network, and §5.3 shows
-that this one setting explained most of the gap I had attributed to the neural models. Before running the deep models I also suspected, as I wrote in Module Lab 4, that
-a dataset of a few thousand tweets would limit them; the narrow band of from-scratch scores confirms
-it. Four things surprised me. (i) **The size of the pretraining gap**: I had no prior on DistilBERT,
+on the minority classes — but I applied class weights only to the feedforward network. Training every model both ways (§5.3)
+showed that weights matter a lot for models that collapse toward "neutral" and hardly at all for the
+others, and that this one setting explained most of the feedforward network's lead. As I suspected in Module Lab 4, a few thousand tweets limit the deep models. Four things surprised me. (i) **The size of the pretraining gap**: I had no prior on DistilBERT,
 and ten points of macro-F1 over everything else is much larger than any architectural change produced.
 (ii) **Word order barely matters** — I expected the LSTM's and Transformer's advantage to come from
 order, and the shuffling test showed it does not. (iii) **Implementation and evaluation details move
-numbers as much as model choice**: the same LSTM scored 0.715 in Keras and 0.616 in PyTorch, and the
+numbers as much as model choice**: the same LSTM scored 0.715 in Keras and 0.616 in PyTorch (0.724 vs 0.682 once both are class-weighted), and the
 originally reported DistilBERT F1 (0.862) was weighted rather than macro F1; on a common metric the
 gap to the other models is still large, but the comparison had to be fixed to be valid. (iv) **Prompting cut
 both ways**: an instruction-tuned 1.5B model with zero labelled examples matched my from-scratch models,

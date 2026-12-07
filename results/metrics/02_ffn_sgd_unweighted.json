@@ -1,0 +1,35 @@
+{
+  "key": "02_ffn_sgd_unweighted",
+  "model": "Feedforward NN (SGD, no class weights)",
+  "family": "Sparse / neural",
+  "lab": "Lab 2",
+  "notes": "as 02_ffn_sgd, without class weights",
+  "accuracy": 0.7815610267155579,
+  "macro_f1": 0.659255741430165,
+  "weighted_f1": 0.7634047795776655,
+  "macro_precision": 0.7383045036621474,
+  "macro_recall": 0.6286578710649696,
+  "f1_bearish": 0.47754137115839246,
+  "f1_bullish": 0.6277173913043478,
+  "f1_neutral": 0.8725084618277548,
+  "confusion_matrix": [
+    [
+      101,
+      57,
+      127
+    ],
+    [
+      21,
+      231,
+      139
+    ],
+    [
+      16,
+      57,
+      1160
+    ]
+  ],
+  "n_eval": 1909,
+  "epochs_trained": 53,
+  "class_weighted": false
+}

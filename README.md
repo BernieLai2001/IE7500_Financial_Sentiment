@@ -33,10 +33,10 @@ points of the linear baseline.** The full write-up is in [`report/Final_Report.p
 ├── src/common.py                         # shared data loading, split, metrics, result saving
 ├── notebooks/
 │   ├── 01_tfidf_baseline_ngram.ipynb     # Lab 1: data overview, bigram LM, TF-IDF + LogReg (± class weights), NMF
-│   ├── 02_feedforward_network.ipynb      # Lab 2: MLP on TF-IDF, Adam vs SGD
-│   ├── 03_glove_embeddings.ipynb         # Lab 3: averaged GloVe + LogReg
-│   ├── 04_lstm.ipynb                     # Lab 4: LSTM (Keras + PyTorch)
-│   ├── 05_transformer_from_scratch.ipynb # Lab 5: Transformer, 3 variants x 3 seeds, word-order test
+│   ├── 02_feedforward_network.ipynb      # Lab 2: MLP on TF-IDF, Adam vs SGD (± class weights)
+│   ├── 03_glove_embeddings.ipynb         # Lab 3: averaged GloVe + LogReg (± class weights)
+│   ├── 04_lstm.ipynb                     # Lab 4: LSTM (Keras + PyTorch, ± class weights)
+│   ├── 05_transformer_from_scratch.ipynb # Lab 5: Transformer, 3 variants x 3 seeds (± class weights), word-order test
 │   ├── 06_finetune_prompting_rag.ipynb   # Lab 6: DistilBERT fine-tuning, distilgpt2 prompting, RAG
 │   ├── 06b_distilbert_class_weighted.ipynb # Lab 6 follow-up: DistilBERT with class-weighted loss
 │   ├── 07_extension_instruct_llm_rag.ipynb # extension: Qwen2.5-1.5B-Instruct zero/few-shot/RAG
@@ -45,6 +45,7 @@ points of the linear baseline.** The full write-up is in [`report/Final_Report.p
 │   ├── metrics/*.json                    # one file per model (written by notebooks 01-07)
 │   ├── predictions/*.npy                 # test-set predictions (used for bootstrap CIs)
 │   ├── results_table.csv / .md           # the comparison table below
+│   ├── imbalance_comparison.csv          # every trained model with / without class weights
 │   └── figures/*.png
 ├── report/Final_Report.pdf / .docx       # final report (10 pages + references/appendices)
 │   └── *.md, build_report.sh             # report sources; ./build_report.sh rebuilds it (needs pandoc + Chrome)
@@ -68,10 +69,11 @@ reads them all. Each notebook also runs standalone top to bottom in Jupyter.
 
 | Notebook | Downloads | Runtime |
 |---|---|---|
-| 01–02 | dataset (1 MB) | ~1 min |
+| 01 | dataset (1 MB) | < 1 min |
+| 02 | – | ~6 min (4 runs, CPU) |
 | 03 | **GloVe 6B, 822 MB zip** (from the Hugging Face mirror of the Stanford file) | ~2 min after download |
-| 04 | – | ~2 min (3 seeds, CPU) |
-| 05 | – | ~3 min (9 runs, CPU) |
+| 04 | – | ~3 min (8 runs, CPU) |
+| 05 | – | ~3 min (18 runs, CPU) |
 | 06 | DistilBERT (270 MB), distilgpt2 (350 MB) | ~13 min on Apple-silicon GPU (MPS); a CUDA GPU is similar; CPU-only is much slower |
 | 06b | (DistilBERT, from 06) | ~5 min on MPS / GPU |
 | 07 | **Qwen2.5-1.5B-Instruct (~3 GB)** | ~10 min on MPS / GPU; CPU-only is not recommended |
@@ -87,13 +89,11 @@ All rows are evaluated on the same test set (n = 1,909), except the LLM promptin
 | Model                                  | Lab       |   n test |   Accuracy |   Macro-F1 |   Weighted F1 |   F1 bearish |   F1 bullish |   F1 neutral |
 |:---------------------------------------|:----------|---------:|-----------:|-----------:|--------------:|-------------:|-------------:|-------------:|
 | DistilBERT fine-tuned                  | Lab 6     |     1909 |      0.860 |      0.812 |         0.859 |        0.732 |        0.794 |        0.910 |
-| DistilBERT fine-tuned (class-weighted) | Lab 6     |     1909 |      0.851 |      0.810 |         0.854 |        0.737 |        0.793 |        0.900 |
 | Qwen2.5-1.5B-Instruct zero-shot        | Extension |      500 |      0.784 |      0.756 |         0.790 |        0.673 |        0.764 |        0.830 |
 | LSTM (Keras)                           | Lab 4     |     1909 |      0.796 |      0.715 |         0.793 |        0.570 |        0.700 |        0.873 |
 | Feedforward NN (SGD)                   | Lab 2     |     1909 |      0.793 |      0.714 |         0.790 |        0.603 |        0.668 |        0.872 |
 | Transformer from scratch (lab spec)    | Lab 5     |     1909 |      0.790 |      0.707 |         0.788 |        0.562 |        0.685 |        0.872 |
 | Qwen2.5-1.5B-Instruct few-shot (6 ex.) | Extension |      500 |      0.726 |      0.705 |         0.737 |        0.622 |        0.723 |        0.770 |
-| TF-IDF + LogReg (class-weighted)       | Lab 1     |     1909 |      0.772 |      0.699 |         0.775 |        0.588 |        0.650 |        0.858 |
 | Feedforward NN (Adam)                  | Lab 2     |     1909 |      0.763 |      0.687 |         0.766 |        0.567 |        0.643 |        0.852 |
 | Transformer + pos. emb., Pre-LN        | Lab 5     |     1909 |      0.753 |      0.675 |         0.762 |        0.555 |        0.615 |        0.856 |
 | Transformer from scratch + pos. emb.   | Lab 5     |     1909 |      0.750 |      0.661 |         0.754 |        0.503 |        0.629 |        0.852 |
@@ -108,13 +108,29 @@ All rows are evaluated on the same test set (n = 1,909), except the LLM promptin
 | distilgpt2 chain-of-thought            | Lab 6     |      200 |      0.020 |      0.034 |         0.039 |        0.000 |        0.069 |        0.034 |
 | distilgpt2 zero-shot                   | Lab 6     |      200 |      0.010 |      0.023 |         0.019 |        0.000 |        0.069 |        0.000 |
 
+Each model is shown in the setting its Module Lab used (class weights only for the feedforward network). Every trained model was also run in the other setting:
+
+| Model | Macro-F1 no weights → weighted | Gain [95% CI] | Bearish recall | Neutral recall |
+|---|:-:|:-:|:-:|:-:|
+| TF-IDF + LogReg | 0.644 → **0.699** | +0.056 [+0.030, +0.080] | 34% → 62% | 97% → 84% |
+| Feedforward NN (Adam) | 0.603 → **0.687** | +0.085 [+0.058, +0.112] | 25% → 57% | 96% → 83% |
+| Feedforward NN (SGD) | 0.659 → **0.714** | +0.055 [+0.035, +0.076] | 35% → 55% | 94% → 88% |
+| GloVe avg + LogReg | 0.577 → **0.591** | +0.014 [-0.011, +0.038] | 29% → 61% | 92% → 72% |
+| GloVe avg + LogReg (clean tokens) | 0.586 → **0.618** | +0.033 [+0.008, +0.059] | 30% → 62% | 93% → 74% |
+| LSTM (Keras) | 0.715 → **0.724** | +0.010 [-0.007, +0.027] | 52% → 56% | 89% → 87% |
+| LSTM (PyTorch) | 0.616 → **0.682** | +0.066 [+0.040, +0.091] | 27% → 56% | 90% → 83% |
+| Transformer from scratch (lab spec) | 0.707 → **0.692** | -0.015 [-0.036, +0.007] | 50% → 66% | 87% → 77% |
+| Transformer from scratch + pos. emb. | 0.661 → **0.681** | +0.020 [-0.004, +0.045] | 50% → 43% | 82% → 83% |
+| Transformer + pos. emb., Pre-LN | 0.675 → **0.713** | +0.037 [+0.015, +0.060] | 68% → 51% | 82% → 89% |
+| DistilBERT fine-tuned | 0.812 → **0.810** | -0.002 [-0.015, +0.010] | 72% → 81% | 91% → 87% |
+
 ![comparison](results/figures/fig1_model_comparison.png)
 
 **Main findings** (details in the report):
 
 1. **Fine-tuned DistilBERT wins clearly** (macro-F1 0.812, +0.10 over the best from-scratch model; paired bootstrap 95% CI [+0.07, +0.12]). The gain is largest on the minority *bearish* class (F1 0.73 vs ≤ 0.60).
 2. **Every model trained from scratch lands at ≈0.71 macro-F1** (SGD feedforward, LSTM, Transformer) despite very different architectures: with ~7k tweets the data, not the architecture, sets the ceiling.
-3. **Class imbalance explains most of the "neural beats TF-IDF" gap.** The unweighted baseline scores 0.644, but the same model with `class_weight="balanced"` scores 0.699 — within 1.5 points of the from-scratch neural models. For DistilBERT, a class-weighted loss leaves macro-F1 unchanged (0.810 vs 0.812) but raises bearish recall from 72% to 81% at the cost of more false alarms on neutral posts.
+3. **Class weights help only models that collapse toward "neutral".** Every trained model was run with and without balanced class weights. The bag-of-words models and the PyTorch LSTM recover only 25–35% of bearish tweets unweighted, and weighting adds +0.03 to +0.09 macro-F1. The Keras LSTM, the Transformers and DistilBERT already recover 50–72%, and weighting changes their macro-F1 by less than the seed spread (it only trades neutral precision for bearish recall, e.g. DistilBERT bearish recall 72% → 81%). Most of the feedforward network's lead over the unweighted baseline was its class weights; with every model weighted, the from-scratch models still sit at 0.68–0.72 and DistilBERT leads the weighted LSTM by +0.086.
 4. **Word order barely matters here.** The lab-spec Transformer has no positional encoding, so it is provably order-blind (shuffling words changes 0% of its predictions) — and it still matches the LSTM. Adding positional embeddings did not help.
 5. **Averaged GloVe is the only representation worse than the baseline** (0.577); better tokenization raises GloVe coverage from 78% to 95% but gains only one point.
 6. **Prompting/RAG:** distilgpt2 (not instruction-tuned) fails outright. Instruction-tuned Qwen2.5-1.5B reaches 0.756 macro-F1 zero-shot with no labelled data, but few-shot (0.705) and RAG (0.511) make it *worse*; retrieval alone (5-NN vote) is a reasonable 0.614. For the planned sentiment pipeline this argues for a fine-tuned classifier for labelling and an LLM + RAG layer for explanation.

@@ -1,0 +1,13 @@
+[
+ "01_tfidf_logreg_balanced",
+ "02_ffn_adam_unweighted",
+ "02_ffn_sgd_unweighted",
+ "03_glove_clean_balanced",
+ "03_glove_simple_balanced",
+ "04_lstm_keras_weighted",
+ "04_lstm_torch_weighted",
+ "05_transformer_A_weighted",
+ "05_transformer_B_weighted",
+ "05_transformer_C_weighted",
+ "06_distilbert_ft_weighted"
+]

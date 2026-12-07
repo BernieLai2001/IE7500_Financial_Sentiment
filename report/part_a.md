@@ -73,8 +73,8 @@ stopping and epoch selection; the test set is touched only once, for the final e
   with a cleaner tokenizer that strips URLs and the `$` sign (coverage of GloVe's vocabulary rises
   from 78% to 95% of tokens).
 * *Imbalance.* In the submitted labs it was handled mainly through evaluation (macro-F1 and per-class F1);
-  only the feedforward network used balanced class weights in the loss. For this report I added
-  class-weighted versions of the baseline and of DistilBERT to measure the effect directly (§5.3). The split is not stratified (kept identical to Module Lab 1 so
+  only the feedforward network used balanced class weights in the loss. For this report I trained
+  every model both with and without class weights to measure the effect directly (§5.3). The split is not stratified (kept identical to Module Lab 1 so
   that all labs stay comparable); the test-set class shares nevertheless match the full data within one point.
 * *Genre.* Topic modelling (NMF) and the baseline's top features show that much of the corpus is
   news-wire style — analyst actions, earnings results, market wrap-ups — rather than personal

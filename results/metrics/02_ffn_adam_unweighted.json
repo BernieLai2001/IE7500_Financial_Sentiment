@@ -1,0 +1,35 @@
+{
+  "key": "02_ffn_adam_unweighted",
+  "model": "Feedforward NN (Adam, no class weights)",
+  "family": "Sparse / neural",
+  "lab": "Lab 2",
+  "notes": "as 02_ffn_adam, without class weights",
+  "accuracy": 0.7585123101100052,
+  "macro_f1": 0.602595942177088,
+  "weighted_f1": 0.7266184522824337,
+  "macro_precision": 0.7453927976419327,
+  "macro_recall": 0.568827168075134,
+  "f1_bearish": 0.37866666666666665,
+  "f1_bullish": 0.5735294117647058,
+  "f1_neutral": 0.8555917480998915,
+  "confusion_matrix": [
+    [
+      71,
+      49,
+      165
+    ],
+    [
+      13,
+      195,
+      183
+    ],
+    [
+      6,
+      45,
+      1182
+    ]
+  ],
+  "n_eval": 1909,
+  "epochs_trained": 8,
+  "class_weighted": false
+}
