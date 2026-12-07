@@ -6,9 +6,11 @@ set, sorted by macro-F1. The 95% intervals come from 1,000 bootstrap resamples o
 | Model | Lab | Accuracy | **Macro-F1** | 95% CI | Weighted F1 | F1 bearish | F1 bullish | F1 neutral |
 |---|:-:|---:|---:|:-:|---:|---:|---:|---:|
 | DistilBERT fine-tuned | 6 | 0.860 | **0.812** | 0.79–0.83 | 0.859 | 0.732 | 0.794 | 0.910 |
+| DistilBERT fine-tuned (class-weighted) | 6 | 0.851 | **0.810** | 0.79–0.83 | 0.854 | 0.737 | 0.793 | 0.900 |
 | LSTM (Keras) | 4 | 0.796 | **0.715** | 0.69–0.74 | 0.793 | 0.570 | 0.700 | 0.873 |
 | Feedforward NN (SGD) | 2 | 0.793 | **0.714** | 0.69–0.74 | 0.790 | 0.603 | 0.668 | 0.872 |
 | Transformer from scratch (lab spec) | 5 | 0.790 | **0.707** | 0.68–0.73 | 0.788 | 0.562 | 0.685 | 0.872 |
+| TF-IDF + LogReg (class-weighted) | 1 | 0.772 | **0.699** | 0.67–0.72 | 0.775 | 0.588 | 0.650 | 0.858 |
 | Feedforward NN (Adam) | 2 | 0.763 | **0.687** | 0.66–0.71 | 0.766 | 0.567 | 0.643 | 0.852 |
 | Transformer + pos. emb., Pre-LN | 5 | 0.753 | **0.675** | 0.65–0.70 | 0.762 | 0.555 | 0.615 | 0.856 |
 | Transformer from scratch + pos. emb. | 5 | 0.750 | **0.661** | 0.64–0.68 | 0.754 | 0.503 | 0.629 | 0.852 |
@@ -21,7 +23,7 @@ set, sorted by macro-F1. The 95% intervals come from 1,000 bootstrap resamples o
 
 : Table 2. Consolidated comparison on the full 1,909-tweet test set (sorted by macro-F1). All models use the same split and metric code; neural models are seed 42.
 
-![Figure 1. Accuracy and macro-F1 of every technique evaluated on the full test set (the prompting runs, scored on subsets, are in Figure 3), with 95% bootstrap intervals for macro-F1. The dashed line is the TF-IDF baseline's macro-F1.](../../results/figures/fig1_model_comparison.png){width=62%}
+![Figure 1. Accuracy and macro-F1 of every technique evaluated on the full test set (the prompting runs, scored on subsets, are in Figure 3), with 95% bootstrap intervals for macro-F1. The dashed line is the TF-IDF baseline's macro-F1.](../../results/figures/fig1_model_comparison.png){width=58%}
 
 Three results stand out. **(1) Fine-tuned DistilBERT is the clear winner** — macro-F1 0.812 and
 accuracy 0.860, ten points of macro-F1 above the best model trained from scratch. A paired bootstrap
@@ -30,12 +32,13 @@ baseline at +0.169; in no resample is the gain ≤ 0. **(2) Every neural model t
 scratch lands in the same narrow band**: SGD feedforward 0.714, LSTM 0.715, Transformer 0.707 — despite
 having completely different inductive biases (bag of words, sequential recurrence, attention). Their
 pairwise differences are well inside the bootstrap noise and the seed-to-seed spread (Transformer A:
-0.699 ± 0.018 over three seeds; LSTM 0.712 ± 0.002). Together they beat the TF-IDF baseline by about
-seven points of macro-F1 (LSTM vs baseline: +0.072, CI [+0.045, +0.099]). **(3) Averaged
+0.699 ± 0.018 over three seeds; LSTM 0.712 ± 0.002). Together they beat the TF-IDF baseline by about seven points of macro-F1 (LSTM vs baseline:
++0.072, CI [+0.045, +0.099]) — **but most of that gap is class weighting**: the same
+baseline with balanced class weights scores 0.699, within 1.5 points of all three (§5.3). **(3) Averaged
 GloVe embeddings are the only representation worse than the baseline** (0.577), and cleaning the
 tokenization raised GloVe coverage from 78% to 95% of tokens but gained only one point.
 
-![Figure 2. Per-class F1 for one representative of each Module Lab. Most of the differences between models are on the two minority classes.](../../results/figures/fig2_per_class_f1.png){width=70%}
+![Figure 2. Per-class F1 for one representative of each Module Lab. Most of the differences between models are on the two minority classes.](../../results/figures/fig2_per_class_f1.png){width=62%}
 
 Figure 2 shows *where* the differences come from. All models classify the majority neutral class
 about equally well (F1 0.84–0.91). The ranking is decided on **bearish** tweets, the smallest and most
@@ -73,7 +76,7 @@ TF-IDF-retrieved training tweets, with no language model, reaches 0.614 macro-F1
 
 : Table 3. Fine-tuning vs. prompting vs. retrieval, scored on exactly the same test tweets (the LLM runs were evaluated on subsets for compute reasons).
 
-![Figure 3. Fine-tuning vs. prompting vs. retrieval. Bars show macro-F1 with 95% bootstrap intervals; n is the number of test tweets scored (prompting runs were scored on subsets).](../../results/figures/fig3_prompting_rag.png){width=60%}
+![Figure 3. Fine-tuning vs. prompting vs. retrieval. Bars show macro-F1 with 95% bootstrap intervals; n is the number of test tweets scored (prompting runs were scored on subsets).](../../results/figures/fig3_prompting_rag.png){width=54%}
 
 ## 5. Analysis & Discussion
 
@@ -108,7 +111,25 @@ beat attention on a dataset this small. The answer is "no measurable difference"
 Transformer, 94% of whose weights sit in the embedding table, is limited by the same thing as the
 LSTM — how much it can learn about each word from a few occurrences.
 
-### 5.3 Does word order matter for this task?
+### 5.3 Class imbalance: how much of the "neural" gain was class weighting?
+
+With 65% neutral tweets, an unweighted loss rewards a model for defaulting to "neutral", and the
+unweighted baseline does exactly that (55% of bearish tweets go to neutral). Re-weighting the loss
+alone lifts the baseline's macro-F1 from 0.644 to **0.699** (+0.056, 95% CI [+0.030, +0.080]) at
+almost no cost in accuracy (0.776 → 0.772): bearish recall rises from 34% to 62%. That changes the
+interpretation of the from-scratch neural models. Against the *weighted* baseline, the weighted
+feedforward network gains only +0.015 (CI [+0.001, +0.029]), and the (unweighted) LSTM +0.016
+(CI [−0.008, +0.038]). For the feedforward network, about four fifths of its lead over the original
+baseline came from how the loss treats minority classes, not from non-linearity; the LSTM and
+Transformer reach the same level without weights, but not beyond it — further support for §5.2. DistilBERT behaves differently: the class-weighted fine-tune
+scores 0.810 vs 0.812 (difference −0.002, CI [−0.015, +0.010]). Weighting still shifts its errors —
+bearish recall rises from 72% to 81% while 50 more neutral tweets are called bearish or bullish —
+but it no longer improves the balance between them, because pretrained representations already
+separate the minority classes well. For the sentiment pipeline this makes the weight (or, equivalently,
+a decision threshold) a **policy choice**: a risk monitor that must not miss bearish posts would prefer
+the weighted model; an index that should not over-react prefers the unweighted one.
+
+### 5.4 Does word order matter for this task?
 
 Module Labs 3–5 each asked whether word order carries information that bag-of-words models miss. The
 Transformer experiments answer it directly. The lab-specified model has no positional encoding, so it
@@ -118,12 +139,10 @@ order-sensitive (7–9% of predictions change under shuffling) but not better (0
 over seeds), and its macro-F1 on shuffled tweets is within 0.002 of the unshuffled score. On this
 dataset, sentiment is carried mostly by **which** words appear (*downgraded*, *misses*, *beats*,
 *raises*) rather than how they are arranged — consistent with the headline-style, news-wire nature of
-the corpus. The LSTM's advantage over TF-IDF is better read as the benefit of learned, regularised
-dense features than of sequence modelling. The same experiment also showed that the Post-LN vs Pre-LN
-choice from Module Lab 5 made no reliable difference for a 2-block model (0.677 vs 0.667 with positions);
-Pre-LN's benefit is training stability in deep stacks, which a two-layer model does not need.
+the corpus. What remains of the LSTM's advantage over a class-weighted TF-IDF model (+0.016, not significant)
+is too small to credit to sequence modelling. Post-LN vs Pre-LN made no reliable difference (0.667 vs 0.677); Pre-LN's benefit is stability in deep stacks, which two blocks do not need.
 
-### 5.4 Prompting and RAG: the generator, not the retriever, was the bottleneck
+### 5.5 Prompting and RAG: the generator, not the retriever, was the bottleneck
 
 The original Module Lab 6 concluded that RAG "did not really benefit" this task. Splitting RAG into its
 two parts gives a more precise answer. The **retriever works**: the labelled neighbours it finds are
@@ -135,8 +154,7 @@ knowledge* is worth a lot: zero-shot Qwen, given only a one-sentence definition 
 or beats every model trained from scratch on 6,900 labelled tweets — direct evidence that most of what
 those models learn is already "in there" in a large pretrained model. But a 1.5B model **could not use
 in-context examples**: each added example lowered its score, and with six retrieved neighbours it
-ignored even unanimous neutral labels and drifted toward "bearish". Lab 6's checkpoint question — does
-few-shot or CoT actually beat zero-shot? — therefore gets a real null result, for both models. Even the
+ignored even unanimous neutral labels and drifted toward "bearish". Lab 6's question whether few-shot or CoT beats zero-shot thus gets a real null result. Even the
 best prompted model stays below fine-tuning (0.756 vs 0.829 on the same 500 tweets). For this task the
 relevant information is *inside* each post, so retrieved context can only help as task-specific
 examples, and fine-tuning turns labelled examples into accuracy far more efficiently than a prompt
@@ -145,11 +163,12 @@ design: a fine-tuned classifier produces the labels and probabilities, and the L
 where it adds what the classifier cannot — explaining *why* sentiment shifted, grouping posts by
 event, and answering questions over the retrieved posts.
 
-### 5.5 Did the results match expectations?
+### 5.6 Did the results match expectations?
 
 Partly. From the start (Module Lab 1) I expected class imbalance to be the main difficulty and planned
-macro-F1 and class weighting accordingly; that held — every meaningful difference between models is on
-the minority classes. Before running the deep models I also suspected, as I wrote in Module Lab 4, that
+to use macro-F1 and class weights. The first part held — every meaningful difference between models is
+on the minority classes — but I applied class weights only to the feedforward network, and §5.3 shows
+that this one setting explained most of the gap I had attributed to the neural models. Before running the deep models I also suspected, as I wrote in Module Lab 4, that
 a dataset of a few thousand tweets would limit them; the narrow band of from-scratch scores confirms
 it. Four things surprised me. (i) **The size of the pretraining gap**: I had no prior on DistilBERT,
 and ten points of macro-F1 over everything else is much larger than any architectural change produced.
@@ -220,10 +239,7 @@ now habits, not afterthoughts.
 Third, the side-by-side view changed how I think about my end goal. I started the term planning to
 build the sentiment system around an LLM with RAG. The results show that, for labelling each post, a
 small fine-tuned model is far more accurate and far cheaper; the LLM and retrieval are better used on
-top of it, to explain and summarise *why* crowd sentiment moved. Finally, the Transformer
-shuffling test taught me to question what a model actually uses: the model I built in Module Lab 5
-could not see word order at all, and it still matched the LSTM. That is something I only discovered
-because I had the LSTM, the bag-of-words baseline and the Transformer next to each other on the same problem.
+top of it, to explain and summarise *why* crowd sentiment moved. Finally, the shuffling test taught me to question what a model actually uses: my Module Lab 5 Transformer could not see word order at all and still matched the LSTM — something I only saw because the models sat side by side.
 
 ## References
 

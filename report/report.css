@@ -19,7 +19,7 @@ figure img { max-width: 100%; }
 figcaption { font-size: 8.8pt; color: #444; text-align: left; font-family: "Helvetica Neue", Arial, sans-serif; margin-top: 3px; }
 code { font-size: 9pt; font-family: Menlo, monospace; background: #f4f4f4; padding: 0 2px; }
 pre { font-size: 8.5pt; background: #f6f6f6; padding: 6px; }
-table, tr { break-inside: avoid; }
+tr { break-inside: avoid; }
 h2, h3 { break-after: avoid; }
 .pagebreak { break-before: page; }
 col { width: auto !important; }

@@ -13,8 +13,10 @@ regression (L2, C = 1, no class weights) maps it to the three classes. The lab a
 language model with add-one smoothing — its test perplexity of about 11,300 is a direct symptom of the
 sparse, singleton-heavy vocabulary — and a 3-topic NMF model, both used here only for data
 understanding. Inspecting the per-class coefficients is the cheapest interpretability tool in the
-project: the bearish weights are *misses, lower, downgraded, falls, cut, weak*; the bullish weights
-are *bullish, beats, raised, positive, rises, higher*.
+project: the bearish weights are *misses, lower, downgraded, falls, cut, weak*; the bullish weights are *bullish, beats, raised, positive, rises, higher*. A second
+version adds `class_weight="balanced"` (each class's loss scaled by n / (3·n_class): bearish ≈2.2,
+bullish ≈1.66, neutral ≈0.51), the same weights the feedforward network uses — Module Lab 1 had planned
+this but the baseline never used it.
 
 ### 3.2 Feedforward neural network (Module Lab 2 · `02_feedforward_network`)
 
@@ -23,9 +25,7 @@ weight penalty 10⁻³ and a 3-way softmax, trained with sparse categorical cros
 and balanced class weights (bearish 2.2, bullish 1.66, neutral 0.51). Because the input is ≈16k-dimensional, the
 hidden layer alone has ≈2.1M parameters for ≈6.9k training tweets, so regularisation and early
 stopping (validation loss, patience 5, best weights restored) are essential. As the lab required, two
-optimizers were compared on the identical network: **Adam** (lr 10⁻³) and plain **SGD** (lr 0.05). An
-exploratory full-batch PyTorch version (hidden 256, 150 epochs) from the original lab reached 0.760
-accuracy / 0.679 macro-F1 and is not carried forward.
+optimizers were compared on the identical network: **Adam** (lr 10⁻³) and plain **SGD** (lr 0.05). 
 
 ### 3.3 Static embeddings: averaged GloVe (Module Lab 3 · `03_glove_embeddings`)
 
@@ -64,7 +64,8 @@ validation loss (patience 2, up to 15 epochs).
 Wikipedia) with a freshly initialised classification head; all weights are updated for 3 epochs with
 learning rate 2·10⁻⁵, batch size 16, WordPiece tokenization truncated at 128 tokens and dynamic
 padding (Hugging Face `Trainer`). The small learning rate and few epochs are deliberate: the goal
-is to *adapt* pretrained representations, not overwrite them.
+is to *adapt* pretrained representations, not overwrite them. A second run (`06b_distilbert_class_weighted`)
+changes only the loss, to class-weighted cross-entropy with the same balanced weights.
 
 **Prompting** (no weight updates) used `distilgpt2` (82M parameters, a causal LM that is *not*
 instruction-tuned) with greedy decoding and the lab's three prompt templates: zero-shot, few-shot

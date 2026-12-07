@@ -1,0 +1,33 @@
+{
+  "key": "06_distilbert_ft_weighted",
+  "model": "DistilBERT fine-tuned (class-weighted)",
+  "family": "Pretrained / fine-tuned",
+  "lab": "Lab 6",
+  "notes": "as 06_distilbert_ft, class-weighted cross-entropy",
+  "accuracy": 0.8507071765322158,
+  "macro_f1": 0.810065278067893,
+  "weighted_f1": 0.853946612222691,
+  "macro_precision": 0.7916045011161145,
+  "macro_recall": 0.8339058796891732,
+  "f1_bearish": 0.7371794871794872,
+  "f1_bullish": 0.7926380368098159,
+  "f1_neutral": 0.9003783102143758,
+  "confusion_matrix": [
+    [
+      230,
+      20,
+      35
+    ],
+    [
+      28,
+      323,
+      40
+    ],
+    [
+      81,
+      81,
+      1071
+    ]
+  ],
+  "n_eval": 1909
+}

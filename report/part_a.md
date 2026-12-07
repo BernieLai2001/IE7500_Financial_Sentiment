@@ -36,9 +36,7 @@ accuracy is reported but can be high for a model that ignores the minority class
 dataset and train/test split: a TF-IDF + logistic-regression baseline (with a bigram language model
 and NMF topics for exploration), a feedforward network, averaged GloVe embeddings, an LSTM, a
 Transformer built from scratch, and a fine-tuned pretrained DistilBERT compared against prompting and
-RAG. For this final report all six were consolidated into one repository and **re-run end-to-end
-from a clean environment**, with a small number of evaluation inconsistencies in the original labs
-corrected so that every number in the comparison table is measured the same way (Section 3.7). As an
+RAG. For this report all six were consolidated into one repository and **re-run end-to-end from a clean environment**, with a few evaluation inconsistencies corrected so every number is measured the same way (§3.7). As an
 extension directly motivated by the project's end goal, I also evaluated an instruction-tuned LLM
 (Qwen2.5-1.5B-Instruct) with zero-shot, few-shot and RAG prompting.
 
@@ -74,8 +72,9 @@ stopping and epoch selection; the test set is touched only once, for the final e
   `<num>` and keep words seen at least twice (vocabulary ≈ 6,000); for GloVe I compare a plain split
   with a cleaner tokenizer that strips URLs and the `$` sign (coverage of GloVe's vocabulary rises
   from 78% to 95% of tokens).
-* *Imbalance.* Handled by reporting macro-F1 and per-class F1, and, for the feedforward network, with
-  balanced class weights in the loss. The split is not stratified (kept identical to Module Lab 1 so
+* *Imbalance.* In the submitted labs it was handled mainly through evaluation (macro-F1 and per-class F1);
+  only the feedforward network used balanced class weights in the loss. For this report I added
+  class-weighted versions of the baseline and of DistilBERT to measure the effect directly (§5.3). The split is not stratified (kept identical to Module Lab 1 so
   that all labs stay comparable); the test-set class shares nevertheless match the full data within one point.
 * *Genre.* Topic modelling (NMF) and the baseline's top features show that much of the corpus is
   news-wire style — analyst actions, earnings results, market wrap-ups — rather than personal

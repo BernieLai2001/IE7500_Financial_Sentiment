@@ -1,0 +1,33 @@
+{
+  "key": "01_tfidf_logreg_balanced",
+  "model": "TF-IDF + LogReg (class-weighted)",
+  "family": "Sparse / linear",
+  "lab": "Lab 1",
+  "notes": "as baseline, class_weight='balanced'",
+  "accuracy": 0.7721320062860136,
+  "macro_f1": 0.6986173156629842,
+  "weighted_f1": 0.775168658897875,
+  "macro_precision": 0.6904723894120403,
+  "macro_recall": 0.7081182149654196,
+  "f1_bearish": 0.5876460767946577,
+  "f1_bullish": 0.65,
+  "f1_neutral": 0.8582058701942952,
+  "confusion_matrix": [
+    [
+      176,
+      47,
+      62
+    ],
+    [
+      45,
+      260,
+      86
+    ],
+    [
+      93,
+      102,
+      1038
+    ]
+  ],
+  "n_eval": 1909
+}

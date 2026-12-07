@@ -5,3 +5,7 @@ A,B,mean_gain,ci_low,ci_high,p_gain<=0
 04_lstm_keras,01_tfidf_logreg,0.072,0.045,0.099,0.0
 05_transformer_A,04_lstm_keras,-0.008,-0.031,0.014,0.788
 02_ffn_sgd,01_tfidf_logreg,0.071,0.046,0.095,0.0
+01_tfidf_logreg_balanced,01_tfidf_logreg,0.056,0.03,0.08,0.0
+02_ffn_sgd,01_tfidf_logreg_balanced,0.015,0.001,0.029,0.017
+04_lstm_keras,01_tfidf_logreg_balanced,0.016,-0.008,0.038,0.098
+06_distilbert_ft_weighted,06_distilbert_ft,-0.002,-0.015,0.01,0.6

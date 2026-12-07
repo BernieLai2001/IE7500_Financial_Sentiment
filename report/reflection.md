@@ -19,7 +19,4 @@ now habits, not afterthoughts.
 Third, the side-by-side view changed how I think about my end goal. I started the term planning to
 build the sentiment system around an LLM with RAG. The results show that, for labelling each post, a
 small fine-tuned model is far more accurate and far cheaper; the LLM and retrieval are better used on
-top of it, to explain and summarise *why* crowd sentiment moved. Finally, the Transformer
-shuffling test taught me to question what a model actually uses: the model I built in Module Lab 5
-could not see word order at all, and it still matched the LSTM. That is something I only discovered
-because I had the LSTM, the bag-of-words baseline and the Transformer next to each other on the same problem.
+top of it, to explain and summarise *why* crowd sentiment moved. Finally, the shuffling test taught me to question what a model actually uses: my Module Lab 5 Transformer could not see word order at all and still matched the LSTM — something I only saw because the models sat side by side.
