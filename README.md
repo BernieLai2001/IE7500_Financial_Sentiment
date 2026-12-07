@@ -35,7 +35,7 @@ points of the linear baseline.** The full write-up (final report PDF) is submitt
 │   ├── 01_tfidf_baseline_ngram.ipynb     # Lab 1: data overview, bigram LM, TF-IDF + LogReg (± class weights), NMF
 │   ├── 02_feedforward_network.ipynb      # Lab 2: MLP on TF-IDF, Adam vs SGD (± class weights)
 │   ├── 03_glove_embeddings.ipynb         # Lab 3: averaged GloVe + LogReg (± class weights)
-│   ├── 04_lstm.ipynb                     # Lab 4: LSTM (Keras + PyTorch, ± class weights)
+│   ├── 04_lstm.ipynb                     # Lab 4: LSTM (Keras + PyTorch, ± class weights), placeholder ablation
 │   ├── 05_transformer_from_scratch.ipynb # Lab 5: Transformer, 3 variants x 3 seeds (± class weights), word-order test
 │   ├── 06_finetune_prompting_rag.ipynb   # Lab 6: DistilBERT fine-tuning, distilgpt2 prompting, RAG
 │   ├── 06b_distilbert_class_weighted.ipynb # Lab 6 follow-up: DistilBERT with class-weighted loss
@@ -131,7 +131,8 @@ Each model is shown in the setting its Module Lab used (class weights only for t
 3. **Class weights help only models that collapse toward "neutral".** Every trained model was run with and without balanced class weights. The bag-of-words models and the PyTorch LSTM recover only 25–35% of bearish tweets unweighted, and weighting adds +0.03 to +0.09 macro-F1. The Keras LSTM, the Transformers and DistilBERT already recover 50–72%, and weighting changes their macro-F1 by less than the seed spread (it only trades neutral precision for bearish recall, e.g. DistilBERT bearish recall 72% → 81%). Most of the feedforward network's lead over the unweighted baseline was its class weights; with every model weighted, the from-scratch models still sit at 0.68–0.72 and DistilBERT leads the weighted LSTM by +0.086.
 4. **Word order barely matters here.** The lab-spec Transformer has no positional encoding, so it is provably order-blind (shuffling words changes 0% of its predictions) — and it still matches the LSTM. Adding positional embeddings did not help.
 5. **Averaged GloVe is the only representation worse than the baseline** (0.577); better tokenization raises GloVe coverage from 78% to 95% but gains only one point.
-6. **Prompting/RAG:** distilgpt2 (not instruction-tuned) fails outright. Instruction-tuned Qwen2.5-1.5B reaches 0.756 macro-F1 zero-shot with no labelled data, but few-shot (0.705) and RAG (0.511) make it *worse*; retrieval alone (5-NN vote) is a reasonable 0.614. For the planned sentiment pipeline this argues for a fine-tuned classifier for labelling and an LLM + RAG layer for explanation.
+6. **Tokenization matters for stability.** Mapping URLs, cashtags and numbers to `<url>` / `<ticker>` / `<num>` (notebook 04) keeps the LSTM stable: without the placeholders, unknown test tokens rise from 12% to 18% and 2 of 3 seeds stop predicting *bearish*, cutting mean macro-F1 from 0.712 to 0.574 (`results/placeholder_ablation.csv`).
+7. **Prompting/RAG:** distilgpt2 (not instruction-tuned) fails outright. Instruction-tuned Qwen2.5-1.5B reaches 0.756 macro-F1 zero-shot with no labelled data, but few-shot (0.705) and RAG (0.511) make it *worse*; retrieval alone (5-NN vote) is a reasonable 0.614. For the planned sentiment pipeline this argues for a fine-tuned classifier for labelling and an LLM + RAG layer for explanation.
 
 ## Dependencies
 
