@@ -13,7 +13,7 @@ RAG — plus an extension with an instruction-tuned LLM (Qwen2.5-1.5B-Instruct).
 first stage of a planned pipeline that ingests posts per ticker and uses an LLM + RAG to quantify and
 explain crowd sentiment as an input to investment decisions. **Fine-tuned DistilBERT is clearly best
 (macro-F1 0.812 vs 0.644 for the baseline); models trained from scratch all land within a few
-points of the linear baseline.** The full write-up is in [`report/Final_Report.pdf`](report/Final_Report.pdf).
+points of the linear baseline.** The full write-up (final report PDF) is submitted separately via Canvas.
 
 ## Dataset
 
@@ -47,8 +47,6 @@ points of the linear baseline.** The full write-up is in [`report/Final_Report.p
 │   ├── results_table.csv / .md           # the comparison table below
 │   ├── imbalance_comparison.csv          # every trained model with / without class weights
 │   └── figures/*.png
-├── report/Final_Report.pdf / .docx       # final report (10 pages + references/appendices)
-│   └── *.md, build_report.sh             # report sources; ./build_report.sh rebuilds it (needs pandoc + Chrome)
 └── original_labs/                        # the six Module Lab notebooks as originally submitted
 ```
 
@@ -126,7 +124,7 @@ Each model is shown in the setting its Module Lab used (class weights only for t
 
 ![comparison](results/figures/fig1_model_comparison.png)
 
-**Main findings** (details in the report):
+**Main findings** (details in the final report):
 
 1. **Fine-tuned DistilBERT wins clearly** (macro-F1 0.812, +0.10 over the best from-scratch model; paired bootstrap 95% CI [+0.07, +0.12]). The gain is largest on the minority *bearish* class (F1 0.73 vs ≤ 0.60).
 2. **Every model trained from scratch lands at ≈0.71 macro-F1** (SGD feedforward, LSTM, Transformer) despite very different architectures: with ~7k tweets the data, not the architecture, sets the ceiling.
@@ -147,4 +145,4 @@ The notebooks here are cleaned re-implementations of the six Module Labs (origin
 `original_labs/`). Four evaluation inconsistencies were fixed so every number is comparable: DistilBERT
 had been scored with weighted instead of macro F1; Lab 5 used the test set for early stopping; Lab 2's
 early-stopping callback was never passed to `fit()`; unparseable LLM answers defaulted to "bearish".
-See report §3.7 and Appendix A.
+The final report (§3.7, Appendix A) lists the submitted vs. re-run numbers.
